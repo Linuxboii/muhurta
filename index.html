@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muhurta</title>
+<meta name="description" content="Cron expression builder and explainer: plain-English meaning, next run times in any time zone, visual builder.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Azeret+Mono:wght@400;500;700&family=Manrope:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1 class="brand">Muhurta</h1>
+    <p class="tag">Write or build a cron schedule and see exactly when it will run.</p>
+  </div>
+  <button id="theme" class="btn quiet" aria-label="Toggle light or dark interface">Theme</button>
+</header>
+
+<main>
+  <section class="hero" aria-label="Cron expression">
+    <div class="expr-row">
+      <label class="sr" for="expr">Cron expression</label>
+      <input id="expr" class="expr" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="explain error">
+      <button id="copy" class="btn">Copy</button>
+    </div>
+    <ol id="fields" class="fields" aria-label="Fields"></ol>
+    <p id="explain" class="explain" aria-live="polite"></p>
+    <p id="error" class="error" role="alert"></p>
+  </section>
+
+  <div class="grid">
+    <section class="builder" aria-labelledby="h-builder">
+      <h2 id="h-builder">Builder</h2>
+      <p class="hint">Changes here rewrite the expression above. Editing the expression updates these controls when it can.</p>
+      <div id="builder"></div>
+    </section>
+
+    <aside class="side">
+      <section class="runs" aria-labelledby="h-runs">
+        <div class="runs-head">
+          <h2 id="h-runs">Next 10 runs</h2>
+          <label class="tz">Time zone
+            <select id="tz"></select>
+          </label>
+        </div>
+        <p id="now" class="hint"></p>
+        <ol id="runs" class="run-list"></ol>
+        <p class="hint">Times that fall inside a daylight-saving gap are skipped. A time that happens twice when clocks go back runs once.</p>
+      </section>
+
+      <section class="presets" aria-labelledby="h-presets">
+        <h2 id="h-presets">Common schedules</h2>
+        <ul id="presets" class="preset-list"></ul>
+      </section>
+    </aside>
+  </div>
+</main>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="cron.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
